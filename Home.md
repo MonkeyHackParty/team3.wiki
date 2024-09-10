@@ -92,3 +92,55 @@
 - [ ] データを読み込んで条件にあわせてメニューを選ぶ
 - [ ] おすすめメニューの表示
 - [ ] 記録する機能
+
+# DBスキーマ
+
+foodsテーブルは[ご飯](https://west2-univ.jp/sp/detail.php?t=650337&c=814702)を例にしている。
+
+```mermaid
+erDiagram
+    users ||--o{ meals : "食事"
+    meals ||--o{ meal_details : "食事の詳細"
+    meal_details ||--|| foods : "食べ物リスト"
+
+    users {
+        INTEGER user_id PK "1"
+        TEXT user_name "taroutanaka"
+        TEXT first_name "太郎"
+        TEXT last_name "田中"
+        TEXT email "tarou@example.com"
+		TEXT password "1234"
+    }
+
+    meals {
+        INTEGER meal_id PK "2"
+        INTEGER user_id "1"
+        TEXT date "YYYY-MM-DD HH:MM:SS"
+    }
+
+    meal_details {
+        INTEGER meal_id PK "2"
+        INTEGER food_id "3"
+    }
+
+    foods {
+        INTEGER food_id PK "3"
+        TEXT name "ライス"
+		INTEGER price "126 (円)"
+		INTEGER energy "374 (kcal)"
+		FLOAT protein "6.0 (g)"
+		FLOAT fat "0.7 (g)"
+		FLOAT carbohydrates "89.0 (g)"
+		FLOAT salt "0.0 (g)"
+		FLOAT calcium "7 (mg)"
+		INTEGER vegetable "0 (g)"
+		FLOAT iron "0.2 (mg)"
+		INTEGER vitamin_a "0 (μg)"
+		FLOAT vitamin_b1 "0.05 (mg)"
+		FLOAT vitamin_b2 "0.02 (mg)"
+		INTEGER vitamin_c "0 (mg)"
+		TEXT place_of_origin "米（国産）"
+		TEXT allergic_substance ""
+    }
+```
+
