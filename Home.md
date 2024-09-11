@@ -206,11 +206,11 @@ conda deactivate
 
 ```py
 class ExampleClass(self):
-	def __init__(self):
-	    self.example_var = 1
+    def __init__(self):
+        self.example_var = 1
 
-	def add_two_value(self, a, b):
-		return a + b
+    def add_two_value(self, a, b):
+        return a + b
 ```
 
 # DBスキーマ
