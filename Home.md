@@ -133,6 +133,7 @@ erDiagram
 
     foods {
         INTEGER food_id PK "3"
+	TEXT category "main_dish"
         TEXT name "ライス"
         TEXT name_english "Boiled rice"
 	INTEGER price "126 (円)"
@@ -150,7 +151,9 @@ erDiagram
 	INTEGER vitamin_c "0 (mg)"
 	TEXT place_of_origin "米（国産）"
 	TEXT allergic_substance ""
-	TEXT category "main_dish"
+	INTEGER rate_good "9"
+	INTEGER rate_normal "1"
+	INTEGER rate_bad "3"
 	BLOB image "画像ファイル(バイナリ)"
     }
 ```
