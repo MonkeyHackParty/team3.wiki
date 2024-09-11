@@ -134,6 +134,7 @@ erDiagram
     foods {
         INTEGER food_id PK "3"
         TEXT name "ライス"
+        TEXT name_english "Boiled rice"
 	INTEGER price "126 (円)"
 	INTEGER energy "374 (kcal)"
 	FLOAT protein "6.0 (g)"
