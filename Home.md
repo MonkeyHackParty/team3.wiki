@@ -103,6 +103,116 @@
 - [ ] おすすめメニューの表示
 - [ ] ログインしたユーザー別に、記録する機能
 
+# 環境構築
+
+- Python
+	- venvで仮想環境作成
+		- 比較的新しいバージョンのPythonなら標準に組み込まれていて使えます
+- お好みのエディタをインストールする
+
+## venvを使う方法
+
+`venv`という仮想環境名で仮想環境を作る
+
+```bash
+python3 -m venv venv
+```
+
+仮想環境を使えるように読み込む
+
+```bash
+. venv/bin/activate # macOS, Linux
+```
+
+`requirements.txt`に書かれているパッケージをインストールする。
+
+```bash
+pip install -r requirements.txt
+```
+
+`flask run`で実行する。
+
+```bash
+flask run
+```
+
+終わったら仮想環境から抜ける。
+
+```bash
+deactivate
+```
+
+## Condaを使う方法
+
+TMさん向け
+
+`myenv`という仮想環境名で仮想環境を作る
+
+```bash
+conda create -n myenv
+```
+
+仮想環境を使えるように読み込む
+
+```bash
+conda activate myenv
+```
+
+`requirements.txt`に書かれているパッケージをインストールする。
+
+```bash
+pip install -r requirements.txt
+```
+
+`flask run`で実行する。
+
+```bash
+flask run
+```
+
+終わったら仮想環境から抜ける。
+
+```bash
+conda deactivate
+```
+
+# コーディングルール
+
+## ブランチ名
+
+- 機能に沿ったブランチの名前にする
+
+例えば…
+
+- 新しいレイアウトにする -> `new-layout`
+- メニューをおすすめする機能 -> `recommend-menu`
+- ケバブケースを使う
+    - kebab-case
+
+## ファイル名
+
+- なにをしているのか分かるファイル名にする
+	- だめな例: `file1.py`, `file2.py`
+	- いい例: `layout.html`, `recommend.py`
+- スネークケースを使う
+	- snake_case
+
+## Pythonでの変数名、関数名、クラス名
+
+- 変数名、関数名はスネークケースを使う
+    - snake_case
+- クラス名はパスカルケースを使う
+    - PascalCase
+
+```py
+class ExampleClass(self):
+	def __init__(self):
+	    self.example_var = 1
+
+	def add_two_value(self, a, b):
+		return a + b
+```
+
 # DBスキーマ
 
 foodsテーブルは[ご飯](https://west2-univ.jp/sp/detail.php?t=650337&c=814702)を例にしている。
