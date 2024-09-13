@@ -266,7 +266,7 @@ erDiagram
 	INTEGER rate_good "9"
 	INTEGER rate_normal "1"
 	INTEGER rate_bad "3"
-	BLOB image "画像ファイル(バイナリ)"
+	TEXT image_url "画像ファイルのURL"
     }
 ```
 
